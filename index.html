@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف خاصة | محمد & منار</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri, Aref Ruqaa, Tajawal, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-card: rgba(18, 22, 32, 0.72);
+      --gold: #d4af6a;
+      --gold-light: #f1d89f;
+      --gold-dark: #9c7a3c;
+      --ivory: #f8f5ef;
+      --crimson: #b8293d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--ivory);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(212, 175, 106, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(184, 41, 61, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 106, 0.06) 0%, transparent 45%);
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+
+    /* Gold shimmer text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f3e0b5 0%, #d4af6a 45%, #a88340 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Luxury Card */
+    .luxury-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 106, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(241, 216, 159, 0.12);
+    }
+
+    /* Ornate frame */
+    .ornate-border {
+      position: relative;
+      border: 1px solid rgba(212, 175, 106, 0.35);
+    }
+    .ornate-border::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 106, 0.18);
+      pointer-events: none;
+    }
+
+    /* Gold Seal Button */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #f1d89f 0%, #d4af6a 40%, #8f6b2f 100%);
+      box-shadow:
+        0 10px 30px rgba(212, 175, 106, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(70, 48, 12, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 14px 40px rgba(212, 175, 106, 0.5),
+        inset 0 2px 8px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(70, 48, 12, 0.6);
+    }
+
+    /* Opening Curtain Overlay */
+    #envelope-overlay {
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    /* Subtle Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Pulse Ring */
+    @keyframes pulseGold {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .seal-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(212, 175, 106, 0.7);
+      animation: pulseGold 2.2s infinite ease-out;
+    }
+
+    /* Divider */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 106, 0.7), transparent);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #090b10; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 106, 0.45); border-radius: 10px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d4af6a]/30 selection:text-[#f8f5ef]">
+
+  <!-- ===================== 1. Royal Opening Envelope Overlay ===================== -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07090e] px-6 text-center">
+    <div class="max-w-md w-full ornate-border luxury-card rounded-3xl p-8 sm:p-10 relative">
+      <div class="text-xs tracking-[0.25em] text-[#d4af6a]/80 uppercase mb-4 font-playfair">
+        Royal Wedding Invitation
+      </div>
+      <p class="font-amiri text-xl text-[#f1d89f]/90 mb-2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="gold-divider w-24 mx-auto my-5"></div>
+
+      <h1 class="font-ruqaa text-4xl sm:text-5xl text-gold-gradient leading-snug mb-2">
+        محمد & منار
+      </h1>
+      <p class="font-playfair italic text-sm tracking-widest text-[#d4af6a]/75 mb-8">
+        Mohamed & Manar
+      </p>
+
+      <p class="text-sm text-[#f8f5ef]/75 leading-relaxed mb-9">
+        يسعدنا ويشرفنا دعوتكم لمشاركتنا أجمل ليالي العمر
+        <br />
+        <span class="text-[#f1d89f] font-medium">السبت 2 يناير 2027 • قاعة هاسيندا</span>
+      </p>
+
+      <!-- Wax Seal Button -->
+      <button id="open-invitation-btn" class="wax-seal seal-ring relative mx-auto w-24 h-24 rounded-full flex flex-col items-center justify-center text-[#1a1306] cursor-pointer">
+        <span class="font-ruqaa text-2xl font-bold leading-none">م & م</span>
+        <span class="text-[10px] font-bold mt-1 tracking-wide">افتح الدعوة</span>
+      </button>
+
+      <p class="text-[11px] text-[#f8f5ef]/45 mt-6">
+        اضغط على الختم الذهبي لفتح الدعوة
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Main Invitation Content ===================== -->
+  <main class="max-w-xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+
+    <!-- Hero Card -->
+    <section class="luxury-card ornate-border rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden">
+      <!-- Top Ornament -->
+      <div class="flex items-center justify-center gap-3 text-[#d4af6a]/70 text-xs mb-5">
+        <span class="w-10 h-[1px] bg-[#d4af6a]/40"></span>
+        <i class="fa-solid fa-crown text-sm"></i>
+        <span class="w-10 h-[1px] bg-[#d4af6a]/40"></span>
+      </div>
+
+      <p class="font-amiri text-lg sm:text-xl text-[#f1d89f] mb-2">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+      </p>
+      <p class="text-xs text-[#f8f5ef]/60 mb-6">
+        بكل الحب والتقدير، نتشرف بدعوتكم لحضور حفل زفاف
+      </p>
+
+      <div class="my-6 animate-float">
+        <h2 class="font-ruqaa text-5xl sm:text-6xl text-gold-gradient leading-tight">
+          محمد <span class="text-[#d4af6a] text-3xl sm:text-4xl mx-1">&</span> منار
+        </h2>
+        <p class="font-playfair italic tracking-[0.2em] text-xs sm:text-sm text-[#f1d89f]/70 mt-2">
+          MOHAMED & MANAR
+        </p>
+      </div>
+
+      <div class="gold-divider w-36 mx-auto my-6"></div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af6a]/10 border border-[#d4af6a]/30 text-[#f1d89f] text-sm">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>السبت • 2 يناير 2027 • 7:00 مساءً</span>
+      </div>
+
+      <!-- Surprise Celebration Button -->
+      <div class="mt-7">
+        <button id="celebrate-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#b8293d] to-[#8e1b2c] hover:from-[#cc3147] hover:to-[#a12033] text-white text-sm font-medium shadow-lg shadow-[#b8293d]/25 border border-[#f1d89f]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+          <i class="fa-solid fa-heart"></i>
+          <span>اضغط لإرسال تهنئة واحتفال</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="luxury-card rounded-[2rem] p-6 sm:p-8 text-center">
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <i class="fa-regular fa-hourglass-half text-[#d4af6a] text-sm"></i>
+        <h3 class="font-amiri text-2xl text-gold-gradient font-bold">العد التنازلي لليلة العمر</h3>
+      </div>
+      <p class="text-xs text-[#f8f5ef]/55 mb-6">كل ثانية تقرّبنا من أجمل بداية</p>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4" dir="ltr">
+        <div class="rounded-2xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 py-4 px-2">
+          <div id="days" class="font-playfair text-2xl sm:text-3xl font-bold text-[#f1d89f]">00</div>
+          <div class="text-[11px] text-[#f8f5ef]/60 mt-1">يوم</div>
+        </div>
+        <div class="rounded-2xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 py-4 px-2">
+          <div id="hours" class="font-playfair text-2xl sm:text-3xl font-bold text-[#f1d89f]">00</div>
+          <div class="text-[11px] text-[#f8f5ef]/60 mt-1">ساعة</div>
+        </div>
+        <div class="rounded-2xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 py-4 px-2">
+          <div id="minutes" class="font-playfair text-2xl sm:text-3xl font-bold text-[#f1d89f]">00</div>
+          <div class="text-[11px] text-[#f8f5ef]/60 mt-1">دقيقة</div>
+        </div>
+        <div class="rounded-2xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 py-4 px-2">
+          <div id="seconds" class="font-playfair text-2xl sm:text-3xl font-bold text-[#d4af6a]">00</div>
+          <div class="text-[11px] text-[#f8f5ef]/60 mt-1">ثانية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue & Time Details -->
+    <section class="luxury-card rounded-[2rem] p-6 sm:p-8 text-center space-y-5">
+      <div>
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#d4af6a]/10 border border-[#d4af6a]/35 flex items-center justify-center text-[#d4af6a] mb-3">
+          <i class="fa-solid fa-location-dot text-lg"></i>
+        </div>
+        <h3 class="font-amiri text-2xl text-gold-gradient font-bold">مكان الحفل والموعد</h3>
+      </div>
+
+      <div class="space-y-2 text-sm sm:text-base">
+        <p class="font-bold text-[#f8f5ef] text-lg">قاعة هاسيندا</p>
+        <p class="text-[#f8f5ef]/75">السبت، 2 يناير 2027</p>
+        <p class="text-[#f1d89f]">الساعة 7:00 مساءً</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <a href="https://www.google.com/maps/search/?api=1&query=قاعة+هاسيندا" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#d4af6a]/15 hover:bg-[#d4af6a]/25 border border-[#d4af6a]/40 text-[#f1d89f] text-sm font-medium transition">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>الموقع على الخريطة</span>
+        </a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=زفاف+محمد+ومنار&dates=20270102T170000Z/20270102T220000Z&location=قاعة+هاسيندا&details=دعوة+خاصة+لحضور+حفل+زفاف+محمد+ومنار" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0c0f16] hover:bg-[#151a26] border border-[#d4af6a]/30 text-[#f8f5ef]/90 text-sm font-medium transition">
+          <i class="fa-regular fa-calendar-plus text-[#d4af6a]"></i>
+          <span>إضافة للتقويم</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Special Brother Message -->
+    <section class="luxury-card ornate-border rounded-[2rem] p-7 sm:p-8 text-center">
+      <i class="fa-solid fa-quote-right text-[#d4af6a]/40 text-2xl mb-3"></i>
+      <h3 class="font-amiri text-2xl text-gold-gradient font-bold mb-3">رسالة خاصة من أخوك</h3>
+      <p class="text-sm sm:text-base text-[#f8f5ef]/85 leading-8">
+        ألف مبروك يا محمد يا أغلى أخ في الدنيا، ومبروك لمنار الغالية. ربنا يبارك لكم ويجمع بينكم في خير، ويملا بيتكم سعادة ومودة ورحمة دايماً. فرحتكم فرحتنا كلنا!
+      </p>
+      <div class="gold-divider w-20 mx-auto my-5"></div>
+      <p class="font-ruqaa text-xl text-[#f1d89f]">— إبراهيم</p>
+    </section>
+
+    <!-- RSVP & Guestbook Section -->
+    <section class="luxury-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+      <div class="text-center">
+        <h3 class="font-amiri text-2xl text-gold-gradient font-bold">تأكيد الحضور & دفتر التهاني</h3>
+        <p class="text-xs text-[#f8f5ef]/60 mt-1">سيب كلمة حلوة لمحمد ومنار تفضل ذكرى جميلة</p>
+      </div>
+
+      <form id="wish-form" class="space-y-4">
+        <div>
+          <label for="guest-name" class="block text-xs text-[#f1d89f]/85 mb-1.5">الاسم</label>
+          <input id="guest-name" type="text" required placeholder="اكتب اسمك هنا..."
+                 class="w-full rounded-xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 focus:border-[#d4af6a] px-4 py-3 text-sm text-[#f8f5ef] placeholder-[#f8f5ef]/35 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="attendance" class="block text-xs text-[#f1d89f]/85 mb-1.5">هل ستحضر الحفل؟</label>
+          <select id="attendance"
+                  class="w-full rounded-xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 focus:border-[#d4af6a] px-4 py-3 text-sm text-[#f8f5ef] outline-none transition">
+            <option value="سأحضر بكل سرور">سأحضر بكل سرور إن شاء الله</option>
+            <option value="أعتذر مع خالص التهاني">أعتذر عن الحضور مع خالص التهاني</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="guest-message" class="block text-xs text-[#f1d89f]/85 mb-1.5">رسالة التهنئة</label>
+          <textarea id="guest-message" rows="3" required placeholder="اكتب تهنئتك للعروسين..."
+                    class="w-full rounded-xl bg-[#0c0f16]/90 border border-[#d4af6a]/30 focus:border-[#d4af6a] px-4 py-3 text-sm text-[#f8f5ef] placeholder-[#f8f5ef]/35 outline-none transition resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#d4af6a] to-[#b58d46] hover:from-[#e3c27f] hover:to-[#c9a056] text-[#140f05] font-bold text-sm shadow-lg shadow-[#d4af6a]/20 transition transform active:scale-[0.98] cursor-pointer">
+          إرسال التهنئة وتأكيد الحضور
+        </button>
+      </form>
+
+      <!-- Wishes List -->
+      <div class="pt-4 border-t border-[#d4af6a]/20 space-y-3">
+        <div class="flex items-center justify-between text-xs text-[#f8f5ef]/60">
+          <span>أحدث التهاني</span>
+          <span id="wishes-count">0 تهنئة</span>
+        </div>
+        <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pl-1"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pb-6 text-xs text-[#f8f5ef]/45 space-y-1">
+      <p class="font-playfair tracking-widest text-[#d4af6a]/65">MOHAMED & MANAR • 2027</p>
+      <p>صُممت بكل حب كهدية خاصة للعروسين</p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Envelope Open Animation
+    const overlay = document.getElementById('envelope-overlay');
+    const openBtn = document.getElementById('open-invitation-btn');
+
+    function fireLuxuryConfetti() {
+      confetti({
+        particleCount: 75,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#d4af6a', '#f1d89f', '#ffffff', '#b8293d']
+      });
+    }
+
+    openBtn.addEventListener('click', () => {
+      overlay.classList.add('opened');
+      setTimeout(fireLuxuryConfetti, 350);
+    });
+
+    // 2. Surprise Celebrate Button
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      fireLuxuryConfetti();
+      setTimeout(() => {
+        confetti({
+          particleCount: 45,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#d4af6a', '#f1d89f', '#b8293d']
+        });
+        confetti({
+          particleCount: 45,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#d4af6a', '#f1d89f', '#b8293d']
+        });
+      }, 220);
+    });
+
+    // 3. Countdown Timer (Saturday, Jan 2, 2027 19:00:00)
+    const weddingDate = new Date('2027-01-02T19:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. LocalStorage Guestbook
+    const STORAGE_KEY = 'mohamed_manar_wishes_v1';
+    const defaultWishes = [
+      {
+        name: 'إبراهيم',
+        attendance: 'سأحضر بكل سرور',
+        message: 'ألف مبروك يا محمد ومنار، ربنا يسعدكم ويهنيكم دايماً يا رب ❤️'
+      }
+    ];
+
+    function getWishes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : defaultWishes;
+      } catch {
+        return defaultWishes;
+      }
+    }
+
+    function saveWishes(wishes) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+    }
+
+    function renderWishes() {
+      const list = document.getElementById('wishes-list');
+      const count = document.getElementById('wishes-count');
+      const wishes = getWishes();
+
+      count.textContent = `${wishes.length} تهنئة`;
+      list.innerHTML = '';
+
+      wishes.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-[#0c0f16]/80 border border-[#d4af6a]/20 p-3.5 text-right';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-sm text-[#f1d89f]">${escapeHtml(item.name)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af6a]/15 text-[#d4af6a]">${escapeHtml(item.attendance)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#f8f5ef]/80 leading-relaxed">${escapeHtml(item.message)}</p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, '&#039;');
+    }
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const attendanceInput = document.getElementById('attendance');
+      const messageInput = document.getElementById('guest-message');
+
+      const newWish = {
+        name: nameInput.value.trim(),
+        attendance: attendanceInput.value,
+        message: messageInput.value.trim()
+      };
+
+      if (!newWish.name || !newWish.message) return;
+
+      const wishes = getWishes();
+      wishes.unshift(newWish);
+      saveWishes(wishes);
+      renderWishes();
+      fireLuxuryConfetti();
+
+      nameInput.value = '';
+      messageInput.value = '';
+    });
+
+    renderWishes();
+  </script>
+</body>
+</html>
