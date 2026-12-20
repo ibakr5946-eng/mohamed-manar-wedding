@@ -167,7 +167,7 @@
       </p>
 
       <!-- Wax Seal Button -->
-      <button id="open-invitation-btn" class="wax-seal seal-ring relative mx-auto w-24 h-24 rounded-full flex flex-col items-center justify-center text-[#1a1306] cursor-pointer">
+      <button id="open-invitation-btn" type="button" class="wax-seal seal-ring relative mx-auto w-24 h-24 rounded-full flex flex-col items-center justify-center text-[#1a1306] cursor-pointer">
         <span class="font-ruqaa text-2xl font-bold leading-none">م & م</span>
         <span class="text-[10px] font-bold mt-1 tracking-wide">افتح الدعوة</span>
       </button>
@@ -213,7 +213,7 @@
       </div>
 
       <div class="mt-7">
-        <button id="celebrate-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#b8293d] to-[#8e1b2c] hover:from-[#cc3147] hover:to-[#a12033] text-white text-sm font-medium shadow-lg shadow-[#b8293d]/25 border border-[#f1d89f]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+        <button id="celebrate-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#b8293d] to-[#8e1b2c] hover:from-[#cc3147] hover:to-[#a12033] text-white text-sm font-medium shadow-lg shadow-[#b8293d]/25 border border-[#f1d89f]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer">
           <i class="fa-solid fa-heart"></i>
           <span>اضغط لإرسال تهنئة واحتفال</span>
         </button>
@@ -350,6 +350,7 @@
     const openBtn = document.getElementById('open-invitation-btn');
 
     function fireLuxuryConfetti() {
+      if (typeof confetti !== 'function') return;
       confetti({
         particleCount: 75,
         spread: 75,
@@ -366,6 +367,7 @@
     // 2. Surprise Celebrate Button
     document.getElementById('celebrate-btn').addEventListener('click', () => {
       fireLuxuryConfetti();
+      if (typeof confetti !== 'function') return;
       setTimeout(() => {
         confetti({
           particleCount: 45,
@@ -388,7 +390,7 @@
     const weddingDate = new Date('2027-01-02T19:00:00').getTime();
 
     function updateCountdown() {
-      const now = new Date().getTime();
+      const now = Date.now();
       const distance = weddingDate - now;
 
       if (distance <= 0) {
@@ -432,6 +434,15 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+
     function renderWishes() {
       const list = document.getElementById('wishes-list');
       const count = document.getElementById('wishes-count');
@@ -445,23 +456,13 @@
         card.className = 'rounded-xl bg-[#0c0f16]/80 border border-[#d4af6a]/20 p-3.5 text-right';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-bold text-sm text-[#f1d89f]">${escapeHtml(item.name)}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af6a]/15 text-[#d4af6a]">${escapeHtml(item.attendance)}</span>
+            <span class="font-bold text-sm text-[#f1d89f]">${escapeHtml(item.name || '')}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af6a]/15 text-[#d4af6a]">${escapeHtml(item.attendance || '')}</span>
           </div>
-          <p class="text-xs sm:text-sm text-[#f8f5ef]/80 leading-relaxed">${escapeHtml(item.message)}</p>
+          <p class="text-xs sm:text-sm text-[#f8f5ef]/80 leading-relaxed">${escapeHtml(item.message || '')}</p>
         `;
         list.appendChild(card);
       });
-    }
-
-    function escapeHtml(str) {
-     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
     }
 
     async function loadSharedWishes() {
@@ -492,7 +493,7 @@
         createdAt: new Date().toISOString()
       };
 
-      const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const current = getWishes().filter((w) => w && w.createdAt);
       current.unshift(newWish);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
       renderWishes();
