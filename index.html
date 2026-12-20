@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>دعوة زفاف خاصة | محمد & منار</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Amiri, Aref Ruqaa, Tajawal, Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -26,13 +22,8 @@
       --crimson: #b8293d;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Tajawal', sans-serif;
@@ -49,7 +40,6 @@
     .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
     .font-playfair { font-family: 'Playfair Display', serif; }
 
-    /* Gold shimmer text */
     .text-gold-gradient {
       background: linear-gradient(135deg, #f3e0b5 0%, #d4af6a 45%, #a88340 100%);
       -webkit-background-clip: text;
@@ -57,7 +47,6 @@
       background-clip: text;
     }
 
-    /* Luxury Card */
     .luxury-card {
       background: var(--bg-card);
       border: 1px solid rgba(212, 175, 106, 0.25);
@@ -66,7 +55,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(241, 216, 159, 0.12);
     }
 
-    /* Ornate frame */
     .ornate-border {
       position: relative;
       border: 1px solid rgba(212, 175, 106, 0.35);
@@ -79,7 +67,6 @@
       pointer-events: none;
     }
 
-    /* Gold Seal Button */
     .wax-seal {
       background: radial-gradient(circle at 30% 30%, #f1d89f 0%, #d4af6a 40%, #8f6b2f 100%);
       box-shadow:
@@ -96,7 +83,6 @@
         inset 0 -4px 8px rgba(70, 48, 12, 0.6);
     }
 
-    /* Opening Curtain Overlay */
     #envelope-overlay {
       transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -107,16 +93,12 @@
       pointer-events: none;
     }
 
-    /* Subtle Floating Animation */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
     }
-    .animate-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
 
-    /* Pulse Ring */
     @keyframes pulseGold {
       0% { transform: scale(1); opacity: 0.65; }
       100% { transform: scale(1.38); opacity: 0; }
@@ -130,13 +112,11 @@
       animation: pulseGold 2.2s infinite ease-out;
     }
 
-    /* Divider */
     .gold-divider {
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(212, 175, 106, 0.7), transparent);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #090b10; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 106, 0.45); border-radius: 10px; }
@@ -144,7 +124,6 @@
 </head>
 <body class="antialiased selection:bg-[#d4af6a]/30 selection:text-[#f8f5ef]">
 
-  <!-- ===================== 1. Royal Opening Envelope Overlay ===================== -->
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07090e] px-6 text-center">
     <div class="max-w-md w-full ornate-border luxury-card rounded-3xl p-8 sm:p-10 relative">
       <div class="text-xs tracking-[0.25em] text-[#d4af6a]/80 uppercase mb-4 font-playfair">
@@ -166,7 +145,6 @@
         <span class="text-[#f1d89f] font-medium">السبت 2 يناير 2027 • قاعة هاسيندا</span>
       </p>
 
-      <!-- Wax Seal Button -->
       <button id="open-invitation-btn" type="button" class="wax-seal seal-ring relative mx-auto w-24 h-24 rounded-full flex flex-col items-center justify-center text-[#1a1306] cursor-pointer">
         <span class="font-ruqaa text-2xl font-bold leading-none">م & م</span>
         <span class="text-[10px] font-bold mt-1 tracking-wide">افتح الدعوة</span>
@@ -178,10 +156,7 @@
     </div>
   </div>
 
-  <!-- ===================== 2. Main Invitation Content ===================== -->
   <main class="max-w-xl mx-auto px-4 py-8 sm:py-12 space-y-8">
-
-    <!-- Hero Card -->
     <section class="luxury-card ornate-border rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden">
       <div class="flex items-center justify-center gap-3 text-[#d4af6a]/70 text-xs mb-5">
         <span class="w-10 h-[1px] bg-[#d4af6a]/40"></span>
@@ -220,7 +195,6 @@
       </div>
     </section>
 
-    <!-- Countdown Section -->
     <section class="luxury-card rounded-[2rem] p-6 sm:p-8 text-center">
       <div class="flex items-center justify-center gap-2 mb-1">
         <i class="fa-regular fa-hourglass-half text-[#d4af6a] text-sm"></i>
@@ -248,7 +222,6 @@
       </div>
     </section>
 
-    <!-- Venue & Time Details -->
     <section class="luxury-card rounded-[2rem] p-6 sm:p-8 text-center space-y-5">
       <div>
         <div class="w-12 h-12 mx-auto rounded-full bg-[#d4af6a]/10 border border-[#d4af6a]/35 flex items-center justify-center text-[#d4af6a] mb-3">
@@ -277,7 +250,6 @@
       </div>
     </section>
 
-    <!-- Special Brother Message -->
     <section class="luxury-card ornate-border rounded-[2rem] p-7 sm:p-8 text-center">
       <i class="fa-solid fa-quote-right text-[#d4af6a]/40 text-2xl mb-3"></i>
       <h3 class="font-amiri text-2xl text-gold-gradient font-bold mb-3">رسالة خاصة من أخوك</h3>
@@ -288,7 +260,6 @@
       <p class="font-ruqaa text-xl text-[#f1d89f]">— إبراهيم</p>
     </section>
 
-    <!-- RSVP & Guestbook Section -->
     <section class="luxury-card rounded-[2rem] p-6 sm:p-8 space-y-6">
       <div class="text-center">
         <h3 class="font-amiri text-2xl text-gold-gradient font-bold">تأكيد الحضور & دفتر التهاني</h3>
@@ -323,7 +294,6 @@
         </button>
       </form>
 
-      <!-- Wishes List -->
       <div class="pt-4 border-t border-[#d4af6a]/20 space-y-3">
         <div class="flex items-center justify-between text-xs text-[#f8f5ef]/60">
           <span>أحدث التهاني</span>
@@ -333,7 +303,6 @@
       </div>
     </section>
 
-    <!-- Footer -->
     <footer class="text-center pb-6 text-xs text-[#f8f5ef]/45 space-y-1">
       <p class="font-playfair tracking-widest text-[#d4af6a]/65">MOHAMED & MANAR • 2027</p>
       <p>صُممت بكل حب كهدية خاصة للعروسين</p>
@@ -341,63 +310,55 @@
   </main>
 
   <script>
-    // 0. Shared Google Sheets Backend (Apps Script Web App)
     const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwftGuArKnwfKtYL04kcL5Gw7u2g9H7t3iKGPje49GcEwDdQQGt5ZYTrVXmSaS5h4Zd/exec";
     const STORAGE_KEY = "mohamed_manar_rsvp_v1";
 
-    // 1. Envelope Open Animation
-    const overlay = document.getElementById('envelope-overlay');
-    const openBtn = document.getElementById('open-invitation-btn');
+    const overlay = document.getElementById("envelope-overlay");
+    const openBtn = document.getElementById("open-invitation-btn");
 
     function fireLuxuryConfetti() {
-      if (typeof confetti !== 'function') return;
+      if (typeof confetti !== "function") return;
       confetti({
         particleCount: 75,
         spread: 75,
         origin: { y: 0.6 },
-        colors: ['#d4af6a', '#f1d89f', '#ffffff', '#b8293d']
+        colors: ["#d4af6a", "#f1d89f", "#ffffff", "#b8293d"]
       });
     }
 
-    openBtn.addEventListener('click', () => {
-      overlay.classList.add('opened');
-      setTimeout(fireLuxuryConfetti, 350);
-    });
+    if (openBtn && overlay) {
+      openBtn.addEventListener("click", () => {
+        overlay.classList.add("opened");
+        setTimeout(fireLuxuryConfetti, 350);
+      });
+    }
 
-    // 2. Surprise Celebrate Button
-    document.getElementById('celebrate-btn').addEventListener('click', () => {
-      fireLuxuryConfetti();
-      if (typeof confetti !== 'function') return;
-      setTimeout(() => {
-        confetti({
-          particleCount: 45,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#d4af6a', '#f1d89f', '#b8293d']
-        });
-        confetti({
-          particleCount: 45,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#d4af6a', '#f1d89f', '#b8293d']
-        });
-      }, 220);
-    });
+    const celebrateBtn = document.getElementById("celebrate-btn");
+    if (celebrateBtn) {
+      celebrateBtn.addEventListener("click", () => {
+        fireLuxuryConfetti();
+        if (typeof confetti !== "function") return;
+        setTimeout(() => {
+          confetti({ particleCount: 45, angle: 60, spread: 55, origin: { x: 0 }, colors: ["#d4af6a", "#f1d89f", "#b8293d"] });
+          confetti({ particleCount: 45, angle: 120, spread: 55, origin: { x: 1 }, colors: ["#d4af6a", "#f1d89f", "#b8293d"] });
+        }, 220);
+      });
+    }
 
-    // 3. Countdown Timer (Saturday, Jan 2, 2027 19:00:00)
-    const weddingDate = new Date('2027-01-02T19:00:00').getTime();
+    const weddingDate = new Date("2027-01-02T19:00:00").getTime();
 
     function updateCountdown() {
-      const now = Date.now();
-      const distance = weddingDate - now;
+      const distance = weddingDate - Date.now();
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
 
       if (distance <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
+        setText("days", "00");
+        setText("hours", "00");
+        setText("minutes", "00");
+        setText("seconds", "00");
         return;
       }
 
@@ -406,21 +367,20 @@
       const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((distance % (1000 * 60)) / 1000);
 
-      document.getElementById('days').textContent = String(d).padStart(2, '0');
-      document.getElementById('hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+      setText("days", String(d).padStart(2, "0"));
+      setText("hours", String(h).padStart(2, "0"));
+      setText("minutes", String(m).padStart(2, "0"));
+      setText("seconds", String(s).padStart(2, "0"));
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 4. Guestbook (Shared Sheet + Local Cache)
     const defaultWishes = [
       {
-        name: 'إبراهيم',
-        attendance: 'سأحضر بكل سرور',
-        message: 'ألف مبروك يا محمد ومنار، ربنا يسعدكم ويهنيكم دايماً يا رب ❤️'
+        name: "إبراهيم",
+        attendance: "سأحضر بكل سرور",
+        message: "ألف مبروك يا محمد ومنار، ربنا يسعدكم ويهنيكم دايماً يا رب ❤️"
       }
     ];
 
@@ -434,33 +394,38 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
-    }
-
     function renderWishes() {
-      const list = document.getElementById('wishes-list');
-      const count = document.getElementById('wishes-count');
-      const wishes = getWishes();
+      const list = document.getElementById("wishes-list");
+      const count = document.getElementById("wishes-count");
+      if (!list || !count) return;
 
-      count.textContent = `${wishes.length} تهنئة`;
-      list.innerHTML = '';
+      const wishes = getWishes();
+      count.textContent = wishes.length + " تهنئة";
+      list.innerHTML = "";
 
       wishes.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-xl bg-[#0c0f16]/80 border border-[#d4af6a]/20 p-3.5 text-right';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-bold text-sm text-[#f1d89f]">${escapeHtml(item.name || '')}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af6a]/15 text-[#d4af6a]">${escapeHtml(item.attendance || '')}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-[#f8f5ef]/80 leading-relaxed">${escapeHtml(item.message || '')}</p>
-        `;
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-[#0c0f16]/80 border border-[#d4af6a]/20 p-3.5 text-right";
+
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between gap-2 mb-1";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "font-bold text-sm text-[#f1d89f]";
+        nameEl.textContent = item.name || "";
+
+        const badgeEl = document.createElement("span");
+        badgeEl.className = "text-[10px] px-2 py-0.5 rounded-full bg-[#d4af6a]/15 text-[#d4af6a]";
+        badgeEl.textContent = item.attendance || "";
+
+        const msgEl = document.createElement("p");
+        msgEl.className = "text-xs sm:text-sm text-[#f8f5ef]/80 leading-relaxed";
+        msgEl.textContent = item.message || "";
+
+        header.appendChild(nameEl);
+        header.appendChild(badgeEl);
+        card.appendChild(header);
+        card.appendChild(msgEl);
         list.appendChild(card);
       });
     }
@@ -468,7 +433,7 @@
     async function loadSharedWishes() {
       if (!SHEETS_WEBAPP_URL) return;
       try {
-        const res = await fetch(SHEETS_WEBAPP_URL, { cache: 'no-store' });
+        const res = await fetch(SHEETS_WEBAPP_URL, { cache: "no-store" });
         if (!res.ok) return;
         const shared = await res.json();
         if (Array.isArray(shared) && shared.length) {
@@ -476,54 +441,55 @@
           renderWishes();
         }
       } catch (e) {
-        console.warn('Shared wishes load failed:', e);
+        console.warn("Shared wishes load failed:", e);
       }
     }
 
-    document.getElementById('wish-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('guest-name');
-      const attendanceInput = document.getElementById('attendance');
-      const messageInput = document.getElementById('guest-message');
+    const wishForm = document.getElementById("wish-form");
+    if (wishForm) {
+      wishForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("guest-name");
+        const attendanceInput = document.getElementById("attendance");
+        const messageInput = document.getElementById("guest-message");
 
-      const newWish = {
-        name: nameInput.value.trim(),
-        attendance: attendanceInput.value,
-        message: messageInput.value.trim(),
-        createdAt: new Date().toISOString()
-      };
+        const newWish = {
+          name: (nameInput?.value || "").trim(),
+          attendance: attendanceInput?.value || "",
+          message: (messageInput?.value || "").trim(),
+          createdAt: new Date().toISOString()
+        };
 
-      const current = getWishes().filter((w) => w && w.createdAt);
-      current.unshift(newWish);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-      renderWishes();
+        const current = getWishes().filter((w) => w && w.createdAt);
+        current.unshift(newWish);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        renderWishes();
 
-      // 1) Send to Google Sheet (shared backend for Mohamed & guests)
-      if (SHEETS_WEBAPP_URL) {
-        fetch(SHEETS_WEBAPP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newWish)
-        }).catch(() => {});
-      }
+        if (SHEETS_WEBAPP_URL) {
+          fetch(SHEETS_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newWish)
+          }).catch(() => {});
+        }
 
-      // 2) Send to Formspree (email notification)
-      try {
-        const res = await fetch('https://formspree.io/f/xyejnwwn', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(newWish)
-        });
-        if (!res.ok) throw new Error('Formspree failed');
-      } catch (err) {
-        console.warn('Saved locally; cloud sync pending:', err);
-      }
+        try {
+          const res = await fetch("https://formspree.io/f/xyejnwwn", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(newWish)
+          });
+          if (!res.ok) throw new Error("Formspree failed");
+        } catch (err) {
+          console.warn("Saved locally; cloud sync pending:", err);
+        }
 
-      nameInput.value = '';
-      messageInput.value = '';
-      fireLuxuryConfetti();
-    });
+        if (nameInput) nameInput.value = "";
+        if (messageInput) messageInput.value = "";
+        fireLuxuryConfetti();
+      });
+    }
 
     renderWishes();
     loadSharedWishes();
