@@ -465,29 +465,40 @@
         .replace(/'/g, '&#039;');
     }
 
-    document.getElementById('wish-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('guest-name');
-      const attendanceInput = document.getElementById('attendance');
-      const messageInput = document.getElementById('guest-message');
+    document.getElementById('wish-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nameInput = document.getElementById('guest-name');
+  const attendanceInput = document.getElementById('attendance');
+  const messageInput = document.getElementById('guest-message');
 
-      const newWish = {
-        name: nameInput.value.trim(),
-        attendance: attendanceInput.value,
-        message: messageInput.value.trim()
-      };
+  const newWish = {
+    name: nameInput.value.trim(),
+    attendance: attendanceInput.value,
+    message: messageInput.value.trim(),
+    createdAt: new Date().toISOString()
+  };
 
-      if (!newWish.name || !newWish.message) return;
+  const localKey = "mohamed_manar_rsvp_v1";
+  const current = JSON.parse(localStorage.getItem(localKey) || "[]");
+  current.unshift(newWish);
+  localStorage.setItem(localKey, JSON.stringify(current));
 
-      const wishes = getWishes();
-      wishes.unshift(newWish);
-      saveWishes(wishes);
-      renderWishes();
-      fireLuxuryConfetti();
+  if (typeof renderWishes === "function") renderWishes();
 
-      nameInput.value = '';
-      messageInput.value = '';
+  try {
+    const res = await fetch("https://formspree.io/f/xyejnwwn", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(newWish)
     });
+    if (!res.ok) throw new Error("Formspree failed");
+  } catch (err) {
+    console.warn("Saved locally; cloud sync pending:", err);
+  }
+
+  nameInput.value = "";
+  messageInput.value = "";
+});
 
     renderWishes();
   </script>
