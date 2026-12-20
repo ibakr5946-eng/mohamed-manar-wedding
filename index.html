@@ -183,7 +183,6 @@
 
     <!-- Hero Card -->
     <section class="luxury-card ornate-border rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden">
-      <!-- Top Ornament -->
       <div class="flex items-center justify-center gap-3 text-[#d4af6a]/70 text-xs mb-5">
         <span class="w-10 h-[1px] bg-[#d4af6a]/40"></span>
         <i class="fa-solid fa-crown text-sm"></i>
@@ -213,7 +212,6 @@
         <span>السبت • 2 يناير 2027 • 7:00 مساءً</span>
       </div>
 
-      <!-- Surprise Celebration Button -->
       <div class="mt-7">
         <button id="celebrate-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#b8293d] to-[#8e1b2c] hover:from-[#cc3147] hover:to-[#a12033] text-white text-sm font-medium shadow-lg shadow-[#b8293d]/25 border border-[#f1d89f]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer">
           <i class="fa-solid fa-heart"></i>
@@ -343,6 +341,10 @@
   </main>
 
   <script>
+    // 0. Shared Google Sheets Backend (Apps Script Web App)
+    const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwftGuArKnwfKtYL04kcL5Gw7u2g9H7t3iKGPje49GcEwDdQQGt5ZYTrVXmSaS5h4Zd/exec";
+    const STORAGE_KEY = "mohamed_manar_rsvp_v1";
+
     // 1. Envelope Open Animation
     const overlay = document.getElementById('envelope-overlay');
     const openBtn = document.getElementById('open-invitation-btn');
@@ -411,8 +413,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 4. LocalStorage Guestbook
-    const STORAGE_KEY = 'mohamed_manar_wishes_v1';
+    // 4. Guestbook (Shared Sheet + Local Cache)
     const defaultWishes = [
       {
         name: 'إبراهيم',
@@ -424,14 +425,11 @@
     function getWishes() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : defaultWishes;
+        const parsed = saved ? JSON.parse(saved) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultWishes;
       } catch {
         return defaultWishes;
       }
-    }
-
-    function saveWishes(wishes) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
     }
 
     function renderWishes() {
@@ -462,45 +460,71 @@
         .replace(/</g, '<')
         .replace(/>/g, '>')
         .replace(/"/g, '"')
-        .replace(/'/g, '&#039;');
+        .replace(/'/g, ''');
+    }
+
+    async function loadSharedWishes() {
+      if (!SHEETS_WEBAPP_URL) return;
+      try {
+        const res = await fetch(SHEETS_WEBAPP_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const shared = await res.json();
+        if (Array.isArray(shared) && shared.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(shared));
+          renderWishes();
+        }
+      } catch (e) {
+        console.warn('Shared wishes load failed:', e);
+      }
     }
 
     document.getElementById('wish-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const nameInput = document.getElementById('guest-name');
-  const attendanceInput = document.getElementById('attendance');
-  const messageInput = document.getElementById('guest-message');
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const attendanceInput = document.getElementById('attendance');
+      const messageInput = document.getElementById('guest-message');
 
-  const newWish = {
-    name: nameInput.value.trim(),
-    attendance: attendanceInput.value,
-    message: messageInput.value.trim(),
-    createdAt: new Date().toISOString()
-  };
+      const newWish = {
+        name: nameInput.value.trim(),
+        attendance: attendanceInput.value,
+        message: messageInput.value.trim(),
+        createdAt: new Date().toISOString()
+      };
 
-  const localKey = "mohamed_manar_rsvp_v1";
-  const current = JSON.parse(localStorage.getItem(localKey) || "[]");
-  current.unshift(newWish);
-  localStorage.setItem(localKey, JSON.stringify(current));
+      const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      current.unshift(newWish);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+      renderWishes();
 
-  if (typeof renderWishes === "function") renderWishes();
+      // 1) Send to Google Sheet (shared backend for Mohamed & guests)
+      if (SHEETS_WEBAPP_URL) {
+        fetch(SHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newWish)
+        }).catch(() => {});
+      }
 
-  try {
-    const res = await fetch("https://formspree.io/f/xyejnwwn", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(newWish)
+      // 2) Send to Formspree (email notification)
+      try {
+        const res = await fetch('https://formspree.io/f/xyejnwwn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(newWish)
+        });
+        if (!res.ok) throw new Error('Formspree failed');
+      } catch (err) {
+        console.warn('Saved locally; cloud sync pending:', err);
+      }
+
+      nameInput.value = '';
+      messageInput.value = '';
+      fireLuxuryConfetti();
     });
-    if (!res.ok) throw new Error("Formspree failed");
-  } catch (err) {
-    console.warn("Saved locally; cloud sync pending:", err);
-  }
-
-  nameInput.value = "";
-  messageInput.value = "";
-});
 
     renderWishes();
+    loadSharedWishes();
   </script>
 </body>
 </html>
